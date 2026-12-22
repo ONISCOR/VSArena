@@ -96,9 +96,10 @@ begin
 end;
 $$;
 
+-- REVOKE FROM PUBLIC is not enough on Supabase: anon/authenticated often keep explicit EXECUTE.
 revoke all on function public.record_official_match(
   uuid, uuid, uuid, text, numeric, numeric, numeric, jsonb, text
-) from public;
+) from public, anon, authenticated;
 grant execute on function public.record_official_match(
   uuid, uuid, uuid, text, numeric, numeric, numeric, jsonb, text
 ) to service_role;

@@ -79,7 +79,8 @@ export async function POST(request: Request) {
 
   if (body.action === "rotate") {
     const nextKey = globalThis.crypto.randomUUID();
-    const { error } = await supabase.from("profiles").update({ api_key: nextKey }).eq("id", user.id);
+    const writer = hasServiceRole() ? createAdminSupabase() : supabase;
+    const { error } = await writer.from("profiles").update({ api_key: nextKey }).eq("id", user.id);
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
     return NextResponse.json({ api_key: nextKey });
   }
@@ -96,7 +97,6 @@ export async function POST(request: Request) {
         name,
         description: (body.description ?? "").trim() || null,
         repo_url: (body.repo_url ?? "").trim() || null,
-        elo_rating: 1200,
       })
       .select("id, name, description, repo_url, elo_rating, created_at")
       .single();

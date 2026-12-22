@@ -152,7 +152,7 @@ Deploy kit: [deploy/harness/README.md](deploy/harness/README.md).
 | `VSARENA_HELD_OUT_JSON`                       | Private three-cube layouts on the harness host             |
 
 
-Apply `supabase/schema.sql`. GitHub OAuth callbacks: `http://localhost:3000/auth/callback`, `https://www.vsarena.app/auth/callback`.
+Apply `supabase/schema.sql`, then `supabase/record-match.sql` and `supabase/lock-integrity.sql`. GitHub OAuth callbacks: `http://localhost:3000/auth/callback`, `https://www.vsarena.app/auth/callback`.
 
 ---
 
